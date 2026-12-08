@@ -1,0 +1,6 @@
+{
+    "framework": "Hydro.js (SSR compiler)",
+    "port": 8105,
+    "buildDir": "dist",
+    "start": "PORT=8105 node server.mjs"
+}

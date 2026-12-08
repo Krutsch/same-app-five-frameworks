@@ -4,6 +4,31 @@ The same 24-product SSR app, counter, persisted theme toggle, and live search in
 Next.js, React Router (the Remix entry), Astro, Qwik, and bext. Every measured
 request renders fresh HTML.
 
+## Hydro.js (opt-in entry) — equal CPU budget, 2026-12-08
+
+`apps/hydro` renders the same page with `hydro-js` 2.3.1 and
+`hydro-js-integrations` 2.2.1. Pure `h()` components are compiled to string
+renderers at build time; each request still calls them with fresh data and a
+fresh `data-rendered-at` timestamp. The client attaches `reactive()`/`observe()`
+signals to the server DOM. The server is a plain `node:http` handler.
+
+| Framework | RPS median | RPS min–max | TTFB p50 | p99 | JS gzip | Process start |
+|---|---:|---:|---:|---:|---:|---:|
+| Hydro.js (SSR compiler) | 52,059 | 50,670–54,824 | 0.84 ms | 2.05 ms | 8.24 KiB | 56 ms |
+| Astro | 6,628 | 6,386–6,699 | 6.16 ms | 27.63 ms | 0.33 KiB | 141 ms |
+| Next.js | 591 | 565–594 | 26.42 ms | 128.23 ms | 134.55 KiB | 301 ms |
+| Qwik | 462 | 446–474 | 83.29 ms | 159.51 ms | 34.79 KiB | 158 ms |
+| React Router (Remix) | 375 | 372–447 | 36.07 ms | 196.31 ms | 113.19 KiB | 156 ms |
+
+Three rotating sweeps, 20-second warmup, eight-second load at 50 connections.
+Every server tree shares CPU 10; clients use CPUs 0–9 and 12–21 (i9-14900K,
+WSL2, Node 26.14.0). All entries passed every browser, SSR, freshness, HTTP and
+CPU-affinity check. bext was not available on this host, so it is not included
+in this run; compare it with the matched tables below.
+[Raw campaign](results/experiments/2026-12-08-hydro-one-cpu/table.md).
+
+Hydro is opt-in: add `--frameworks hydro ...` to include it.
+
 ## Compiler Request plans — equal CPU budget, 2026-11-06
 
 The compiler now proves when loaders and layouts cannot use their Request input,
@@ -133,7 +158,7 @@ Puppeteer downloads a compatible browser during installation;
 
 ```bash
 npm ci
-for fw in next remix astro qwik; do
+for fw in next remix astro qwik hydro; do
   (cd "apps/$fw" && npm ci && npm run build) || exit 1
 done
 

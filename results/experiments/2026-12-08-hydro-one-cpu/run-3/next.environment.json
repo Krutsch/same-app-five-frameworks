@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-08T07:47:53.187233+00:00",
+  "loadBefore": [
+    3.357421875,
+    2.31494140625,
+    1.43994140625
+  ],
+  "startCommand": "node node_modules/next/dist/bin/next start --hostname 127.0.0.1 -p 8101",
+  "finishedAt": "2026-12-08T07:48:28.864813+00:00",
+  "loadAfter": [
+    2.47900390625,
+    2.21484375,
+    1.44091796875
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-08T07:43:46.489125+00:00",
+  "loadBefore": [
+    2.10302734375,
+    1.6748046875,
+    1.05224609375
+  ],
+  "startCommand": "HOST=127.0.0.1 PORT=8102 node node_modules/@react-router/serve/dist/cli.js ./build/server/index.js",
+  "finishedAt": "2026-12-08T07:44:21.934108+00:00",
+  "loadAfter": [
+    1.7763671875,
+    1.64697265625,
+    1.06689453125
+  ]
+}
