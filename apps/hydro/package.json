@@ -8,7 +8,7 @@
         "typecheck": "tsc"
     },
     "dependencies": {
-        "hydro-js": "2.3.3",
+        "hydro-js": "2.3.4",
         "hydro-js-integrations": "2.2.3"
     },
     "devDependencies": {
