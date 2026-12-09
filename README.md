@@ -6,7 +6,7 @@ request renders fresh HTML.
 
 ## Hydro.js (opt-in entry) — equal CPU budget, 2026-12-08
 
-`apps/hydro` renders the same page with `hydro-js` 2.3.3 and
+`apps/hydro` renders the same page with `hydro-js` 2.3.4 and
 `hydro-js-integrations` 2.2.3. The page is a TSX component that
 `hydro-js-integrations/compiler` turns into a string renderer at build time,
 similar to how Astro compiles `.astro` files. Every request still renders the
